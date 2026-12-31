@@ -1,0 +1,20 @@
+name: Build dmg
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install cargo-packager --locked
+      - run: cargo packager --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taskdeck-dmg
+          path: target/release/*.dmg
