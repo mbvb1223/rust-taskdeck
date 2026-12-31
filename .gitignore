@@ -2,3 +2,8 @@
 .playwright-mcp
 .claude
 CLAUDE.md
+
+
+# Added by cargo
+
+/target
