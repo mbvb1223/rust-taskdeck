@@ -1,0 +1,9 @@
+name: rust-taskdeck
+
+services:
+  app:
+    build: docker/app
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    command: sleep infinity
